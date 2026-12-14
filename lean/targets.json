@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-050937-00C0-PrimitiveSetSaturationGameLinearLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a10884d60d6d6ccbfd1f1c7fd16bd75f5fac3ffbde04c115b3f078a5164182fb",
+      "source": {
+        "revision": "486d4b2c10931e06d086ec4bfe7b40630ebbba59",
+        "path": "README.md",
+        "sha256": "b34bff86309a7b73f00c922a0a3b68dd40d9d11cac6f35d2e58adced00bf3c11",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 47, the last clause of the paragraph introducing the number-theoretic modification of Hajnal’s game.",
+        "prior_credit": "Paul Erdős posed the game and its lower-bound questions. The Formal Conjectures Authors gave the finite minimax formulation with Prolonger first."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can the player who aims to prolong the game guarantee a linear number of moves? More precisely, does there exist a real constant $\\varepsilon>0$ such that $L(n)\\ge \\varepsilon n$ for every sufficiently large integer $n$?",
+          "title": "A Linear Lower Bound for the Primitive Set Saturation Game",
+          "value": "A linear guarantee would give a fixed positive proportion of moves against every shortening strategy for all sufficiently large boards."
+        },
+        "zh": {
+          "statement": "延长方能否保证游戏步数至少为 $n$ 的一个固定正比例？具体地说，是否存在实常数 $\\varepsilon>0$，使得对所有充分大的整数 $n$，都有 $L(n)\\ge \\varepsilon n$？",
+          "title": "原始集饱和博弈的线性下界",
+          "value": "若线性下界成立，延长方在所有充分大的取数区间里都能应对任意缩短策略，保证步数至少达到区间上界的固定正比例。"
+        }
+      }
+    }
+  }
 }
