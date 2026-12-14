@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a10884d60d6d6ccbfd1f1c7fd16bd75f5fac3ffbde04c115b3f078a5164182fb",
-      "source": {
-        "revision": "d7718b3fc63bf99543ac04a47b7295ed8af3ed94",
-        "path": "README.md",
-        "sha256": "cdb0d084309faa7e76c87441b40b62b40b948da2fa363d9c954024e5eec19671",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 47, the last clause of the paragraph introducing the number-theoretic modification of Hajnal’s game.",
-        "prior_credit": "Paul Erdős posed the game and its lower-bound questions. The Formal Conjectures Authors gave the finite minimax formulation with Prolonger first."
-      },
       "reading": {
         "en": {
           "statement": "Can the player who aims to prolong the game guarantee a linear number of moves? More precisely, does there exist a real constant $\\varepsilon>0$ such that $L(n)\\ge \\varepsilon n$ for every sufficiently large integer $n$?",
@@ -35,7 +23,43 @@
           "title": "原始集饱和博弈的线性下界",
           "value": "若线性下界成立，延长方在所有充分大的取数区间里都能应对任意缩短策略，保证步数至少达到区间上界的固定正比例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "上端为二时唯一一步后结束，上端为零或一时闭区间为空而局长为零。已选数封锁剩余数时，未选池仍可非空而合法集合已空。",
+        "correspondence": {
+          "conclusion": "是否存在一个正实常数及可依赖该常数的自然数阈值，使得每个达到阈值的棋盘的最优局长至少是该常数乘棋盘上端。",
+          "correspondence": "Lean 从闭区间与空集开始，用异元的有序对判定整除，用逐步删去选中数的有界递归计算交替的最大与最小值。自然数 atTop 的最终性表达充分大，实数比较保留正实比例。",
+          "definitions": "双方从同一个空集交替选入区间二至 n 中的未选数。所选数保持整除反链，无合法步时结束。最优局长是延长方最大化而缩短方最小化的终局计数。",
+          "hypotheses": "可玩棋盘的上端是至少为二的整数。原印本未指定谁先手，当前题面采用第 872 题讨论和固定 Formal Conjectures 明示的延长方先手。",
+          "reviewer": "site-review-LtYtuWKzqS5AoWS3ldSt6AZ-XwbSZub-fl-K45Gmu-I",
+          "scope": "本条判定延长方先手的弱式线性下界。近半下界是独立子问，整体求值的确切数值和真实增长阶仍待确定。外部比值趋零足以推出当前命题的否定。",
+          "source_statement": "Erdős 1992 年刊本印本第 47 页的数论博弈段尾先提出近半下界，再写连 εn 步也未能证明。Bloom 第 872 题明确给出 ε 为正且 n 充分大的弱式问题。"
+        },
+        "dependencies": "冻结声明用 Mathlib 的有限集、自然数递归、实数及滤子表达全部对象。从外部声明提交本站否证须证明两种局长递归相等并把比值极限转为命题的否定。",
+        "domains": "自然数用于上端、落子和终局计数，实数用于比较和固定比例。题面整数 n 至少为二，任何自然数尾部阈值都可抬高至二。",
+        "evidence": {
+          "audit_sha256": "3da55e9e9d5598a1b3d655db01bc07c0d70269bab579325f4419d94e1a69acbb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eafdd9d18d1697282547fc7ac8e7946502d51bc37454304bb4c7b83d98b311ae"
+        },
+        "nonvacuity": "整数二是每块可玩棋盘的合法首步。棋盘上端没有上界，比例必须严格为正，因而条件真正约束无穷多个棋盘的局长。",
+        "preparer": "site-publication-d7718b3fc63bf99543ac04a47b7295ed8af3ed94",
+        "reviewer": "site-review-LtYtuWKzqS5AoWS3ldSt6AZ-XwbSZub-fl-K45Gmu-I",
+        "source_sha256": "cdb0d084309faa7e76c87441b40b62b40b948da2fa363d9c954024e5eec19671",
+        "target_digest": "a10884d60d6d6ccbfd1f1c7fd16bd75f5fac3ffbde04c115b3f078a5164182fb"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 47, the last clause of the paragraph introducing the number-theoretic modification of Hajnal’s game.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the game and its lower-bound questions. The Formal Conjectures Authors gave the finite minimax formulation with Prolonger first.",
+        "revision": "d7718b3fc63bf99543ac04a47b7295ed8af3ed94",
+        "sha256": "cdb0d084309faa7e76c87441b40b62b40b948da2fa363d9c954024e5eec19671"
+      },
+      "state": "ready",
+      "target_digest": "a10884d60d6d6ccbfd1f1c7fd16bd75f5fac3ffbde04c115b3f078a5164182fb"
     }
   }
 }
