@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer. Starting with an empty shared set, the two players alternate, each adding one previously unchosen integer from $\\{2,3,\\ldots,n\\}$.",
+      "id": "en-board",
+      "lean_fragment": "let gameLength (n : ℕ) : ℕ :=\n  let pool : Finset ℕ := Finset.Icc 2 n\n  gameValueAux n pool.card true ∅ pool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $n\\ge 2$ 为整数。两人从同一个空集开始，轮流从 $\\{2,3,\\ldots,n\\}$ 中选一个尚未选过的整数加入该集合。",
+      "id": "zh-board",
+      "lean_fragment": "let gameLength (n : ℕ) : ℕ :=\n  let pool : Finset ℕ := Finset.Icc 2 n\n  gameValueAux n pool.card true ∅ pool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After each move, no chosen integer may divide any other chosen integer.",
+      "id": "en-legal-move",
+      "lean_fragment": "let isPrimitive (n : ℕ) (claimed : Finset ℕ) : Prop :=\n  claimed ⊆ Finset.Icc 2 n ∧\n    ∀ a ∈ claimed, ∀ b ∈ claimed, a ≠ b → ¬ a ∣ b\nlet legalMoves (n : ℕ) (claimed pool : Finset ℕ) : Finset ℕ :=\n  open scoped Classical in\n  pool.filter fun x => isPrimitive n (insert x claimed)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "新选的数与任何已选的数都不能有整除关系。",
+      "id": "zh-legal-move",
+      "lean_fragment": "let isPrimitive (n : ℕ) (claimed : Finset ℕ) : Prop :=\n  claimed ⊆ Finset.Icc 2 n ∧\n    ∀ a ∈ claimed, ∀ b ∈ claimed, a ≠ b → ¬ a ∣ b\nlet legalMoves (n : ℕ) (claimed pool : Finset ℕ) : Finset ℕ :=\n  open scoped Classical in\n  pool.filter fun x => isPrimitive n (insert x claimed)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The game ends when no legal move remains. One player tries to maximize the total number of moves and the other tries to minimize it. Under the turn order used here, the player who aims to prolong the game moves first. Let $L(n)$ be the total number of moves when both players play optimally.",
+      "id": "en-minimax",
+      "lean_fragment": "let gameValueAux (n : ℕ) : ℕ → Bool → Finset ℕ → Finset ℕ → ℕ :=\n  Nat.rec (motive := fun _ => Bool → Finset ℕ → Finset ℕ → ℕ)\n    (fun _ claimed _ => claimed.card)\n    (fun _ next turn claimed pool =>\n      let moves := legalMoves n claimed pool\n      let value := fun x => next (!turn) (insert x claimed) (pool.erase x)\n      let values := moves.image value\n      if h : moves.Nonempty then\n        let hvalues : values.Nonempty := h.image value\n        if turn then values.max' hvalues else values.min' hvalues\n      else\n        claimed.card)\nlet gameLength (n : ℕ) : ℕ :=\n  let pool : Finset ℕ := Finset.Icc 2 n\n  gameValueAux n pool.card true ∅ pool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "没有合法选择时，游戏结束。一方要使总步数尽可能多，另一方要使总步数尽可能少。这里采用延长方先手的约定，记双方都采取最优策略时的总步数为 $L(n)$。",
+      "id": "zh-minimax",
+      "lean_fragment": "let gameValueAux (n : ℕ) : ℕ → Bool → Finset ℕ → Finset ℕ → ℕ :=\n  Nat.rec (motive := fun _ => Bool → Finset ℕ → Finset ℕ → ℕ)\n    (fun _ claimed _ => claimed.card)\n    (fun _ next turn claimed pool =>\n      let moves := legalMoves n claimed pool\n      let value := fun x => next (!turn) (insert x claimed) (pool.erase x)\n      let values := moves.image value\n      if h : moves.Nonempty then\n        let hvalues : values.Nonempty := h.image value\n        if turn then values.max' hvalues else values.min' hvalues\n      else\n        claimed.card)\nlet gameLength (n : ℕ) : ℕ :=\n  let pool : Finset ℕ := Finset.Icc 2 n\n  gameValueAux n pool.card true ∅ pool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can the player who aims to prolong the game guarantee a linear number of moves? More precisely, does there exist a real constant $\\varepsilon>0$ such that $L(n)\\ge \\varepsilon n$ for every sufficiently large integer $n$?",
+      "id": "en-linear-bound",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧\n  Filter.Eventually (fun n : ℕ => (gameLength n : ℝ) ≥ ε * (n : ℝ)) Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "延长方能否保证游戏步数至少为 $n$ 的一个固定正比例？具体地说，是否存在实常数 $\\varepsilon>0$，使得对所有充分大的整数 $n$，都有 $L(n)\\ge \\varepsilon n$？",
+      "id": "zh-linear-bound",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧\n  Filter.Eventually (fun n : ℕ => (gameLength n : ℝ) ≥ ε * (n : ℝ)) Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d7718b3fc63bf99543ac04a47b7295ed8af3ed94",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition defines the game from a shared empty set, computes the optimal length by finite backward induction, and states the fixed-proportion question for all sufficiently large boards.",
+      "credit": "Paul Erdős posed the lower-bound questions in 1992. Thomas Bloom catalogued the problem, Nat Sothanaphan specified the Prolonger-first convention in the discussion, and the Formal Conjectures authors recorded that formulation. Om Buddhdev later proved that the Prolonger-first minimax length is sublinear and published a Lean formalization.",
+      "motivation": "The game asks whether the player trying to prolong it can guarantee a fixed positive fraction of the upper endpoint in moves as the board grows.",
+      "statement": "Can the player who aims to prolong the game guarantee a linear number of moves? More precisely, does there exist a real constant $\\varepsilon>0$ such that $L(n)\\ge \\varepsilon n$ for every sufficiently large integer $n$?",
+      "title": "A Linear Lower Bound for the Primitive Set Saturation Game"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标从双方共用的空集定义博弈，用有限的逆向归纳求最优局长，并将问题表述为一个正比例能否对所有充分大的棋盘成立。",
+      "credit": "Paul Erdős 于 1992 年提出下界问题。Thomas Bloom 将其编入第 872 题，Nat Sothanaphan 在讨论中明确延长方先手，Formal Conjectures 作者记录了这一表述。Om Buddhdev 随后证明该先手顺序下的最优局长为次线性，并公开了 Lean 形式化。",
+      "motivation": "这道题问棋盘变大时，延长方能否保证步数至少达到取数区间上端的一个固定正比例。",
+      "statement": "延长方能否保证游戏步数至少为 $n$ 的一个固定正比例？具体地说，是否存在实常数 $\\varepsilon>0$，使得对所有充分大的整数 $n$，都有 $L(n)\\ge \\varepsilon n$？",
+      "title": "原始集饱和博弈的线性下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-050937-00C0-PrimitiveSetSaturationGameLinearLowerBound",
+  "review_scope": {
+    "boundary_cases": "上端为二时唯一一步后结束，上端为零或一时闭区间为空而局长为零。已选数封锁剩余数时，未选池仍可非空而合法集合已空。",
+    "correspondence": {
+      "conclusion": "是否存在一个正实常数及可依赖该常数的自然数阈值，使得每个达到阈值的棋盘的最优局长至少是该常数乘棋盘上端。",
+      "correspondence": "Lean 从闭区间与空集开始，用异元的有序对判定整除，用逐步删去选中数的有界递归计算交替的最大与最小值。自然数 atTop 的最终性表达充分大，实数比较保留正实比例。",
+      "definitions": "双方从同一个空集交替选入区间二至 n 中的未选数。所选数保持整除反链，无合法步时结束。最优局长是延长方最大化而缩短方最小化的终局计数。",
+      "hypotheses": "可玩棋盘的上端是至少为二的整数。原印本未指定谁先手，当前题面采用第 872 题讨论和固定 Formal Conjectures 明示的延长方先手。",
+      "reviewer": "site-review-LtYtuWKzqS5AoWS3ldSt6AZ-XwbSZub-fl-K45Gmu-I",
+      "scope": "本条判定延长方先手的弱式线性下界。近半下界是独立子问，整体求值的确切数值和真实增长阶仍待确定。外部比值趋零足以推出当前命题的否定。",
+      "source_statement": "Erdős 1992 年刊本印本第 47 页的数论博弈段尾先提出近半下界，再写连 εn 步也未能证明。Bloom 第 872 题明确给出 ε 为正且 n 充分大的弱式问题。"
+    },
+    "dependencies": "冻结声明用 Mathlib 的有限集、自然数递归、实数及滤子表达全部对象。从外部声明提交本站否证须证明两种局长递归相等并把比值极限转为命题的否定。",
+    "domains": "自然数用于上端、落子和终局计数，实数用于比较和固定比例。题面整数 n 至少为二，任何自然数尾部阈值都可抬高至二。",
+    "nonvacuity": "整数二是每块可玩棋盘的合法首步。棋盘上端没有上界，比例必须严格为正，因而条件真正约束无穷多个棋盘的局长。",
+    "preparer": "site-publication-d7718b3fc63bf99543ac04a47b7295ed8af3ed94",
+    "reviewer": "site-review-LtYtuWKzqS5AoWS3ldSt6AZ-XwbSZub-fl-K45Gmu-I",
+    "source_sha256": "cdb0d084309faa7e76c87441b40b62b40b948da2fa363d9c954024e5eec19671",
+    "target_digest": "a10884d60d6d6ccbfd1f1c7fd16bd75f5fac3ffbde04c115b3f078a5164182fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 47, the last clause of the paragraph introducing the number-theoretic modification of Hajnal’s game.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the game and its lower-bound questions. The Formal Conjectures Authors gave the finite minimax formulation with Prolonger first.",
+    "revision": "d7718b3fc63bf99543ac04a47b7295ed8af3ed94",
+    "sha256": "cdb0d084309faa7e76c87441b40b62b40b948da2fa363d9c954024e5eec19671"
+  },
+  "source_digest": "cdb0d084309faa7e76c87441b40b62b40b948da2fa363d9c954024e5eec19671",
+  "sources": {
+    "README.md": {
+      "sha256": "cdb0d084309faa7e76c87441b40b62b40b948da2fa363d9c954024e5eec19671"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet isPrimitive (n : ℕ) (claimed : Finset ℕ) : Prop :=\n  claimed ⊆ Finset.Icc 2 n ∧\n    ∀ a ∈ claimed, ∀ b ∈ claimed, a ≠ b → ¬ a ∣ b\nlet legalMoves (n : ℕ) (claimed pool : Finset ℕ) : Finset ℕ :=\n  open scoped Classical in\n  pool.filter fun x => isPrimitive n (insert x claimed)\nlet gameValueAux (n : ℕ) : ℕ → Bool → Finset ℕ → Finset ℕ → ℕ :=\n  Nat.rec (motive := fun _ => Bool → Finset ℕ → Finset ℕ → ℕ)\n    (fun _ claimed _ => claimed.card)\n    (fun _ next turn claimed pool =>\n      let moves := legalMoves n claimed pool\n      let value := fun x => next (!turn) (insert x claimed) (pool.erase x)\n      let values := moves.image value\n      if h : moves.Nonempty then\n        let hvalues : values.Nonempty := h.image value\n        if turn then values.max' hvalues else values.min' hvalues\n      else\n        claimed.card)\nlet gameLength (n : ℕ) : ℕ :=\n  let pool : Finset ℕ := Finset.Icc 2 n\n  gameValueAux n pool.card true ∅ pool\n∃ ε : ℝ, 0 < ε ∧\n  Filter.Eventually (fun n : ℕ => (gameLength n : ℝ) ≥ ε * (n : ℝ)) Filter.atTop\n\n)\n",
+    "state": "preparing",
+    "target_digest": "a10884d60d6d6ccbfd1f1c7fd16bd75f5fac3ffbde04c115b3f078a5164182fb"
+  },
+  "target_id": "proposition"
+}
